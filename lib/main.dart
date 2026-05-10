@@ -25,20 +25,41 @@ class _MyHomePageState extends State<MyHomePage> {
 
   List<Map<String, String>> quotes = [
     {
-      "text": "Le succès est la somme de petits efforts répétés jour après jour.",
-      "author": "Leo Robert"
+      "text": "Don’t dream your life, live your dreams.",
+      "author": "Unknown"
     },
-    {"text": "Ne rêve pas ta vie, vis tes rêves.", "author": "Unknown"},
     {
-      "text": "La motivation vous sert de départ. L'habitude vous fait continuer.",
+      "text":
+          "Motivation is what gets you started. Habit is what keeps you going.",
       "author": "Jim Ryun"
     },
     {
-      "text": "Le seul endroit où le succès vient avant le travail est dans le dictionnaire.",
+      "text":
+          "Success is the sum of small efforts repeated day after day.",
+      "author": "Leo Robert"
+    },
+    {
+      "text": "Don’t dream your life, live your dreams.",
+      "author": "Unknown"
+    },
+    {
+      "text":
+          "Motivation is what gets you started. Habit is what keeps you going.",
+      "author": "Jim Ryun"
+    },
+    {
+      "text":
+          "Motivation is what gets you started. Habit is what keeps you going.",
+      "author": "Jim Ryun"
+    },
+    {
+      "text":
+          "The only place where success comes before work is in the dictionary.",
       "author": "Vidal Sassoon"
     },
     {
-      "text": "Le seul endroit où le succès vient avant le travail est dans le dictionnaire.",
+      "text":
+          "The only place where success comes before work is in the dictionary.",
       "author": "Vidal Sassoon"
     },
   ];
@@ -127,9 +148,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 children: [
                   ElevatedButton(
                     onPressed: goToFavorites,
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blueAccent,
+                    ),
                     child: Text(
-                      "Favoris",
+                      "Favorites",
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -139,15 +162,19 @@ class _MyHomePageState extends State<MyHomePage> {
                   SizedBox(width: 20),
                   ElevatedButton(
                     onPressed: addFavorite,
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.redAccent,
+                    ),
                     child: Icon(Icons.favorite, color: Colors.white),
                   ),
                   SizedBox(width: 20),
                   ElevatedButton(
                     onPressed: nextQuote,
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                    ),
                     child: Text(
-                      "Suivant",
+                      "Next",
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -173,13 +200,13 @@ class FavoritesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Mes Favoris"),
+        title: Text("My Favorites"),
         backgroundColor: Colors.green,
       ),
       body: favorites.isEmpty
           ? Center(
               child: Text(
-                "Aucun favori pour le moment 😢",
+                "No favorites yet 😢",
                 style: TextStyle(fontSize: 18),
               ),
             )
@@ -195,7 +222,10 @@ class FavoritesPage extends StatelessWidget {
                   child: ListTile(
                     title: Text(
                       favorites[index]["text"]!,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     subtitle: Text("- ${favorites[index]["author"]!}"),
                   ),
